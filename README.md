@@ -117,6 +117,11 @@ DPR = Demographic Updates / (Biometric Updates + 1)
 - DPR uses no population denominator, so it remains defined for districts with no Census match.
 - Example: a single PINCODE in Ahilyanagar district (Maharashtra) records DPR = 193 — i.e. 193 demographic updates per biometric re‑verification — while the district‑level pooled DPR is 0.64 and the median per‑PINCODE DPR is 1.21. The anomaly is invisible at district resolution; this is precisely the class of signal Sentinel targets.
 
+![Ahilyanagar district case study](docs/img/fig6_case_study-1.png)
+
+*All 258 Ahilyanagar PINCODE rows: one PINCODE at DPR = 193 against a
+per-PINCODE median of 1.21 — invisible in any district-level statistic.*
+
 ### 3. Population‑Normalised Activity (PNA)
 
 ```text
@@ -218,6 +223,13 @@ DPR weighted highest: integrity anomalies are hardest to detect and carry the hi
 | Districts without Census match        | 163          |
 
 All counts are **row‑level**. `pincode` is not a unique key — a PINCODE spanning multiple districts appears as multiple rows — so never deduplicate by pincode or join processed CSVs on it; use boolean masks.
+
+![Joint PNA–DPR space, coloured by detection outcome](docs/img/fig2_dpr_pna_scatter-1.png)
+
+*All 32,898 PINCODE rows in (PNA, DPR) space, log–log. Isolation Forest
+flags concentrate at global extremes; LOF-only flags occupy moderate-value
+regions that threshold-based detection never reaches. The DPR = 193
+anomaly is annotated top-left.*
 
 **Highest‑DPR PINcodes (verified on current baseline):**
 
