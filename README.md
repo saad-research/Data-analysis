@@ -12,7 +12,7 @@
 > **Aadhaar‑Sentinel** is a geospatial analytics framework for India's national digital identity infrastructure.
 > It separates *capacity stress* from *identity‑integrity anomalies* at PINCODE resolution, moving audit focus from complaint‑based selection to severity‑based prioritisation.
 
-**Status (July 2026 — V2.2, dataset released):**
+**Status (December 2026 — V2.2):**
 
 - Full ensemble pipeline implemented and tested: statistical baseline + Isolation Forest + Local Outlier Factor + HDBSCAN clustering (DBSCAN as ablation).
 - District name reconciliation complete: 1,095 UIDAI (state, district) pairs resolved through a five‑method cascade with per‑pair provenance and match scores.
@@ -20,7 +20,7 @@
 - Sensitivity analysis complete (IF contamination, LOF neighbourhood size, composite weights).
 - 67 unit tests, all passing; results exactly reproducible (`random_state=42`).
 - **IndiaID‑Bench v1.0.0 released on Zenodo** — [10.5281/zenodo.21507204](https://doi.org/10.5281/zenodo.21507204) (CC BY 4.0).
-- Methods paper in preparation for IEEE BigData 2026; data descriptor in preparation.
+- Methods paper accepted at IEEE BigData 2026 (Industry & Government track, short paper); data descriptor under review.
 
 ---
 
@@ -367,7 +367,7 @@ All analysis uses **aggregated, non‑personal** data. No Aadhaar numbers, biome
 - LOF's top‑20 ranking is sensitive to neighbourhood size.
 - Two deprecated PNA bound columns ship in v1.0.0 (see above).
 
-**Planned extensions** — tracked in [`TODO-v2.md`](TODO-v2.md); nothing in that list is scheduled before the two papers are submitted.
+**Planned extensions** — tracked in [`TODO-v2.md`](TODO-v2.md); nothing in that list is currently scheduled.
 
 ---
 
@@ -389,6 +389,28 @@ All analysis uses **aggregated, non‑personal** data. No Aadhaar numbers, biome
 Population estimation uses Census of India 2011 district statistics projected to 2026 via official RGI state‑level growth rates. This is suitable for research; production deployment in a government context would require official registry denominators and policy review.
 
 Anthropic Claude (chat interface and Claude Code) assisted in implementing the pipeline, test suite, dashboard, and figure scripts, and in preparing documentation. All design decisions, methodological choices, and verification of reported numbers are the author's.
+
+---
+
+## Citation
+
+```bibtex
+@inproceedings{shareef2026aadhaarsentinel,
+  title     = {Aadhaar-Sentinel: Dual-Metric Anomaly Detection for India’s Identity Infrastructure},
+  author    = {Shareef, Mohammed Saad},
+  booktitle = {2026 IEEE International Conference on Big Data (BigData)},
+  year      = {2026}
+}
+
+@dataset{shareef2026indiaidbench,
+  title     = {IndiaID-Bench},
+  author    = {Shareef, Mohammed Saad},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.21507204}
+}
+```
 
 ---
 
